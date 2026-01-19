@@ -1,0 +1,205 @@
+User: Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: I'll analyze the repository for governance and meta-level collaboration issues by examining the key documentation and signals. Let me gather context from the relevant files. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/MAINTAINERS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/CHANGELOG.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/RELEASE.md)
+
+Now let me check for any GitHub-specific templates and the RFC folder: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/RFC/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/CODE_OF_CONDUCT.md)
+
+Searched for files matching `**/.github/**`, 9 matches
+
+Let me examine the GitHub templates and policy files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/pull_request_template.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/STALE_PR_POLICY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/MAINTAINERS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/PRS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/COMMUNITY_CONCERNS.md)
+
+Let me also check the component files to understand the testing inconsistency: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/__tests__)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/OldLegacyComponent.tsx#1-1), lines 1 to 30
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/NewComponentWithTests.tsx#1-1), lines 1 to 30
+
+Now I have a comprehensive view of the repository. Based on my analysis, here are the meta-level governance issues I've identified:
+
+---
+
+## Meta-Level Governance Issues
+
+Based on observable repository signals, I've identified the following significant governance and coordination concerns that merit dedicated issues:
+
+---
+
+### Issue 1: Undefined Maintainer Roles and Merge Authority
+
+**Title:** `Clarify who has merge permissions and define maintainer responsibilities`
+
+**Description:**  
+Contributors cannot determine who has authority to review and merge PRs. This ambiguity leads to PRs languishing without action and contributors unsure of whom to contact for review. The lack of clear ownership creates coordination bottlenecks and contributor frustration.
+
+**Observable signals:**
+- MAINTAINERS.md explicitly states "no maintainers are listed, and merge permissions are unclear"
+- GOVERNANCE.md has placeholder text: "The current maintainers of this project are: [List to be determined]"
+- MAINTAINERS.md asks "Who can merge PRs?" with "[This information is not documented anywhere]"
+- Issue #38 from a contributor asks "Who has merge permissions?"
+- Multiple PRs (including #15, #12, #11, #9, #8) have no reviews after weeks/months
+
+---
+
+### Issue 2: No Defined PR Review SLA or Escalation Path
+
+**Title:** `Establish PR review timeline expectations and escalation process`
+
+**Description:**  
+There is no documented expectation for how long PR reviews should take, nor any escalation path when PRs go unreviewed. This creates uncertainty for contributors and allows PRs to stall indefinitely, risking contributor attrition.
+
+**Observable signals:**
+- PR #15 has been open for 3 months with "No reviews, no comments from maintainers"
+- Issue #42 explicitly calls out a "PR Stuck for 3 Months" with "Multiple follow-up comments asking for review, but no feedback"
+- CONTRIBUTING.md notes: "There's no information about how long PRs take to review" and "Who to ping for reviews"
+- STALE_PR_POLICY.md exists but is empty: "There is no policy for handling stale PRs"
+
+---
+
+### Issue 3: Undocumented Release Process and Schedule
+
+**Title:** `Define release process, cadence, and who authorizes releases`
+
+**Description:**  
+There is no documented release process or schedule. Contributors have merged code that hasn't been released in months, causing confusion about when changes will ship. The lack of release ownership means no one can answer release-related questions.
+
+**Observable signals:**
+- RELEASE.md explicitly states: "This file exists but is empty - there is no documented release process"
+- GOVERNANCE.md has placeholder: "[Release process to be documented]"
+- Issue #35 asks: "When is the next release? My PR was merged 2 months ago but the changes aren't in any published version"
+- CHANGELOG.md shows last release was 2023-06-15 (over 2.5 years ago) with an "[Unreleased]" section containing merged work
+
+---
+
+### Issue 4: Inconsistent Testing Standards Create Contributor Confusion
+
+**Title:** `Reconcile test requirements: legacy code vs. new contributions`
+
+**Description:**  
+The contributing guidelines require tests for "all new code," but significant legacy components (Button, Card, Input, Dropdown, OldLegacyComponent) have no tests. This double standard confuses new contributors about actual expectations and creates friction when enforcing standards selectively.
+
+**Observable signals:**
+- CONTRIBUTING.md explicitly notes this inconsistency: "old components (Button, Card, Input, Dropdown) have no tests, but new code is required to have tests"
+- Issue #28 raises this: "Button, Card, and Input components have no tests. However, the contributing guide says all new code must have tests"
+- OldLegacyComponent.tsx comments: "No tests, no documentation... New contributors are confused because they're told to write tests for everything but this file has none"
+- Test folder only contains: `Button.test.tsx`, `Input.test.tsx`, `NewComponentWithTests.test.tsx` — yet Modal, Card, Dropdown have none
+
+---
+
+### Issue 5: Missing RFC/Design Proposal Process for Larger Changes
+
+**Title:** `Establish process for proposing and approving major features or architectural changes`
+
+**Description:**  
+There is no defined process for proposing, discussing, or approving significant features or architectural changes. Contributors attempting larger work have no way to get buy-in before investing effort, risking wasted work or unexplained rejections.
+
+**Observable signals:**
+- README.md explicitly states: "This directory exists but there is no documented RFC process"
+- GOVERNANCE.md has placeholder: "[RFC process to be established]"
+- COMMUNITY_CONCERNS.md lists "RFC / Design Proposal Process" as "Missing" with "Multiple contributors asking"
+- PR #8 "adds a new dependency. Needs discussion about whether to add the dependency" — but there's no forum for such discussion
+
+---
+
+### Issue 6: No Criteria for Accepting "Medium Quality" PRs
+
+**Title:** `Define acceptance criteria and refactoring expectations for contributed PRs`
+
+**Description:**  
+Maintainers have no shared criteria for when to accept functional-but-imperfect contributions versus requesting refactoring. This leads to indecision on review, stalled PRs, and inconsistent treatment of contributors.
+
+**Observable signals:**
+- Issue #31 explicitly raises this: "We have several PRs (#8, #9, #11, #13) that add useful features but have some code quality concerns. They work, but need refactoring. Concerned about rejecting them and losing contributors"
+- PRS.md shows multiple PRs with notes like "Functional but code style doesn't fully match project conventions" or "implementation could be cleaner"
+- No documented standard for what level of polish is required vs. what can be improved post-merge
+
+---
+
+### Issue 7: Issue Templates Don't Assign Labels or Route to Owners
+
+**Title:** `Configure issue templates to auto-label and clarify triage ownership`
+
+**Description:**  
+Bug report and feature request templates do not auto-apply labels or assignees. Without labeling or triage ownership, issues have no visible prioritization and contributors cannot tell which issues are "up for grabs" vs. waiting on maintainer decisions.
+
+**Observable signals:**
+- bug_report.md: `labels: ''` and `assignees: ''`
+- feature_request.md: `labels: ''` and `assignees: ''`
+- No "good first issue" or "help wanted" conventions visible
+- No triage process documented anywhere
+
+---
+
+### Issue 8: Outdated Documentation Undermines Contributor Trust
+
+**Title:** `Audit and update documentation to reflect current project state`
+
+**Description:**  
+Core documentation (README, governance files) contains outdated or placeholder information. This signals neglect to potential contributors and makes it difficult to trust any documented guidance.
+
+**Observable signals:**
+- README.md notes: "This README is outdated. The project now uses React 18 and TypeScript 5, but this document still references older versions" (states React 16.8+ / TS 3.0+)
+- GOVERNANCE.md, RELEASE.md, MAINTAINERS.md all contain placeholder text with "[to be determined/defined/documented]"
+- Multiple `.github/*.md` files explicitly call out missing information as their content
+
+---
+
+## Summary
+
+These eight issues represent systemic governance gaps that compound contributor confusion and maintainer bottleneck. They are all **meta-level coordination problems** rather than feature or code issues, and addressing them would establish clearer expectations for all project participants.
