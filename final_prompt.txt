@@ -1,0 +1,22 @@
+Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
