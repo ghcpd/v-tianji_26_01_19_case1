@@ -1,0 +1,97 @@
+User: Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/MAINTAINERS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/RELEASE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/RFC/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/jest.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/setupTests.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/Button.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/OldLegacyComponent.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/NewComponentWithTests.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/src/components/__tests__/NewComponentWithTests.test.tsx)
+
+Searched for files matching `**/.github/**`, 9 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/PRS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/pull_request_template.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/COMMUNITY_CONCERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/STALE_PR_POLICY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/MAINTAINERS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/workflows/ci.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_19_case1/CHANGELOG.md)
+
+Searched for files matching `**/CODEOWNERS`, no matches
+
+## 🧭 Meta-Governance Findings (based on observable signals)
+
+✅ Strong signals of implicit/fragmented governance: placeholders in GOVERNANCE.md, empty MAINTAINERS.md, unresolved concerns in COMMUNITY_CONCERNS.md, and PRs/issues lingering without review. Contributors are asked for tests while legacy code is untested, CI is intentionally slow, and there’s no RFC/release path. Below are concrete, meta-level issues to open.
+
+---
+
+### 📌 Proposed Governance/Coordination Issues to Open
+
+| 🧩 Issue Title | ⚙️ Governance / Coordination Concern | 🔍 Concrete Repository Signals |
+|---|---|---|
+| **Clarify Maintainers, Merge Authority, and Review Accountability** | No visible owners or review SLA; contributors cannot tell who can merge or whom to ping. | MAINTAINERS.md empty (top-level and MAINTAINERS.md says “not documented”), GOVERNANCE.md “process to be defined,” Issue #38 (“Who can merge PRs?”), PRS.md shows PRs #15/#12 with zero maintainer feedback for months. |
+| **Establish Decision-Making & RFC Path for Major Changes** | Major feature proposals lack a decision forum, causing long-lived PRs without resolution. | README.md is placeholder (“process not established”), GOVERNANCE.md “process to be defined,” COMMUNITY_CONCERNS.md (Decision-Making Process unresolved), PR #15 (new Toast component) open 3 months with no maintainer decision. |
+| **Define Release Ownership, Cadence, and Publication Triggers** | Merged work is not released; no schedule or criteria to cut releases. | RELEASE.md empty, Issue #35 (“No Release Schedule”), CHANGELOG.md last release 2023-06-15 while “Unreleased” contains PR #7; COMMUNITY_CONCERNS.md (Release Management unresolved). |
+| **Align Quality Gates vs. Legacy Debt (Tests & Style Expectations)** | Contributors told “all new code must include tests” but legacy components lack them, creating inconsistent acceptance standards. | CONTRIBUTING.md mandates tests yet notes confusion; OldLegacyComponent.tsx comments highlight no tests/type-safety; Issue #28 asks if contributors must backfill tests; PRS.md shows PR #13 with no tests but pending; Issue #31 flags “medium quality PRs piling up.” |
+| **Implement PR Triage & Staleness Governance (Not Just a Template)** | PRs linger without triage; no stale policy or escalation path leads to contributor drop-off. | STALE_PR_POLICY.md empty; PRS.md PRs #15/#12/#11/#9/#8 open weeks–months unreplied; Issue #42 “PR stuck 3 months”; no CODEOWNERS and PR template has no reviewer routing. |
+| **Clarify Labeling/Triage Taxonomy and Assignment Expectations** | Issue/PR templates don’t apply labels/assignees; triage load is unclear, leading to backlog ambiguity. | `.github/ISSUE_TEMPLATE/*` leave `labels`/`assignees` blank; COMMUNITY_CONCERNS.md tracks unresolved topics but no mapping to labels; ISSUES.md shows multiple open coordination questions without status transitions. |
+| **Govern CI Pipeline Scope, Ownership, and Performance Budget** | CI includes intentional 120s/90s/60s sleeps with no stated owner or criteria for optimization, slowing contributions. | ci.yml has “simulate slow” steps; Issue #25 “CI takes too long”; no documented gating vs. optional checks in CONTRIBUTING.md/GOVERNANCE.md. |
+| **Resolve Documentation Stewardship & Source-of-Truth Drift** | Core docs conflict with actual tech stack; governance docs are placeholders, undermining trust in written guidance. | README.md claims React 16.8/TS3.0 vs package.json React 18/TS5; GOVERNANCE.md/RELEASE.md placeholders; two `MAINTAINERS` files with missing info; CONTRIBUTING.md itself notes it’s “very short” and misses key process answers. |
+| **Document Branch Strategy and Environment Expectations** | Workflow triggers on `main` and `develop` but branching policy is nowhere described, affecting contributor targeting. | ci.yml watches `main, develop`; no branch policy in CONTRIBUTING.md/GOVERNANCE.md; PRs in PRS.md lack guidance on target branch. |
+| **Introduce Review Routing / Code Ownership Signals** | Without CODEOWNERS or component ownership, PRs for specific areas wait indefinitely. | No `CODEOWNERS`; PRS.md shows component-specific PRs (Dropdown accessibility, Modal animations) with zero reviewers; COMMUNITY_CONCERNS.md asks “Who reviews/approves?” |
+
+---
+
+> 💡 Each item is framed as a meta-level governance/coordination issue—not a feature or code change—to be opened as a GitHub issue referencing the cited files, PRs, and issues.
